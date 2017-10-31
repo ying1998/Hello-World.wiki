@@ -1,0 +1,25 @@
+代码
+
+LIBRARY IEEE;
+use ieee.std_logic_1164.all;
+entity control is
+	port(ctr_time_counter:in std_logic; 
+	ctr_point_counter:in std_logic;
+	reset:in std_logic;
+	state:out std_logic_vector(1 downto 0));
+end control;
+
+architecture behavior of control is
+	begin
+		process(reset,ctr_time_counter,ctr_point_counter)
+		begin
+		if(reset='1')then 
+		state<="00";
+		elsif(ctr_point_counter='1'AND ctr_point_counter='0') then
+		state<="10";
+		elsif(ctr_time_counter='1' AND ctr_point_counter='0') then
+		state<="11";
+		else state<="01";
+		end if;
+		end process;
+end behavior;
